@@ -113,7 +113,7 @@ main { padding: 0 clamp(20px, 5vw, 72px); max-width: 1180px; margin: 0 auto; }
 .steps pre { margin-bottom: 16px; }
 
 .callout {
-  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--warn);
+  background: var(--surface); border: 1px solid var(--line);
   border-radius: 12px; padding: 20px 24px; margin-bottom: 16px;
 }
 .callout p { margin: 0 0 12px; }
