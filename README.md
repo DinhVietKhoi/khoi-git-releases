@@ -1,31 +1,43 @@
+<div align="center">
+
 # Khoi Git
 
-App git có giao diện kiểu GitKraken, chạy trên Mac, Windows và Linux. Xem graph nhánh, stage từng dòng, review và merge Pull Request ngay trong app.
+**Git GUI kiểu GitKraken, chạy trên Mac, Windows và Linux.**
+Xem graph nhánh, stage từng dòng, review và merge Pull Request ngay trong app.
 
-[![Bản mới nhất](https://img.shields.io/github/v/release/DinhVietKhoi/khoi-git-releases?label=b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=7c93ff)](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)
+[![Bản mới nhất](https://img.shields.io/github/v/release/DinhVietKhoi/khoi-git-releases?label=b%E1%BA%A3n%20m%E1%BB%9Bi&color=7c93ff)](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)
 [![Lượt tải](https://img.shields.io/github/downloads/DinhVietKhoi/khoi-git-releases/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=3fb68b)](https://github.com/DinhVietKhoi/khoi-git-releases/releases)
 ![Mac · Windows · Linux](https://img.shields.io/badge/Mac%20%C2%B7%20Windows%20%C2%B7%20Linux-555)
 
-**[⬇ Tải bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)**
+### [⬇ Tải bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)
 
-![Graph nhánh và commit](docs/graph.png)
+<img src="docs/graph.png" alt="Graph nhánh và commit" width="92%">
 
-## Có gì trong app
+</div>
 
-- **Graph nhánh rõ ràng:** nhánh, tag, merge, stash và worktree hiện cùng một chỗ. Chọn nhiều commit để xem diff gộp.
-- **Stage từng dòng:** stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff.
-- **Diff dễ đọc:** inline hoặc split, xem cả file, thanh vạch đỏ/xanh cạnh mép để nhảy tới chỗ sửa trong file dài.
-- **Tìm trong file:** Cmd+F ngay trong khung diff, Enter để nhảy kết quả.
-- **Pull Request trong app:** danh sách PR, lọc theo người, xem file, review, approve và merge không cần mở GitHub.
-- **Thông báo:** CI pass/fail, review và comment mới trên PR của mình.
-- **Blame, lịch sử file, terminal** có sẵn, giao diện tiếng Việt và tiếng Anh.
-- **Tự cập nhật:** có bản mới là app báo, bấm một nút để cài.
+---
 
-![Diff split với thanh vạch thay đổi](docs/diff.png)
+## ✨ Có gì trong app
 
-![Tìm trong file](docs/find.png)
+| | |
+|---|---|
+| 🌳 **Graph nhánh rõ ràng** | Nhánh, tag, merge, stash và worktree hiện cùng một chỗ. Chọn nhiều commit để xem diff gộp. |
+| 🧩 **Stage từng dòng** | Stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff. |
+| 🔍 **Diff dễ đọc** | Inline hoặc split, xem cả file, thanh vạch đỏ/xanh bên mép để nhảy tới chỗ sửa trong file dài. |
+| 🔎 **Tìm trong file** | `Cmd+F` ngay trong khung diff, `Enter` để nhảy kết quả. |
+| 🔀 **Pull Request trong app** | Danh sách PR, lọc theo người, xem file, review, approve và merge không cần mở GitHub. |
+| 🔔 **Thông báo** | CI pass/fail, review và comment mới trên PR của bạn. |
+| 🧭 **Tiện ích** | Blame, lịch sử file, terminal. Giao diện tiếng Việt và tiếng Anh. |
+| ⬆️ **Tự cập nhật** | Có bản mới là app báo, bấm một nút để cài. |
 
-## 1. Tải về
+<table>
+  <tr>
+    <td width="50%"><img src="docs/diff.png" alt="Diff split với thanh vạch thay đổi"><br><sub>Diff split, thanh vạch bên phải chỉ chỗ thay đổi</sub></td>
+    <td width="50%"><img src="docs/find.png" alt="Tìm trong file"><br><sub>Tìm trong file với <code>Cmd+F</code></sub></td>
+  </tr>
+</table>
+
+## 📥 1. Tải về
 
 Vào [bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest) và tải đúng file:
 
@@ -38,7 +50,7 @@ Vào [bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/rele
 
 Không biết Mac chip gì: bấm biểu tượng Apple → About This Mac, dòng Chip ghi "Apple M…" là arm64, ghi "Intel" là x64.
 
-## 2. Cài
+## 🛠️ 2. Cài
 
 **Mac:** mở file `.dmg`, kéo **Khoi Git** vào **Applications**, rồi Eject ổ đĩa Khoi Git trong Finder.
 
@@ -57,7 +69,7 @@ Không biết Mac chip gì: bấm biểu tượng Apple → About This Mac, dòn
 - .deb: `sudo apt install ./Khoi-Git-*.deb`, sau đó mở Khoi Git từ menu ứng dụng.
 - Đăng nhập GitHub trên Linux cần kho mật khẩu của máy (GNOME Keyring hoặc KWallet). Không có thì dùng tài khoản `gh`.
 
-## 3. Mở lần đầu trên Mac
+## 🍎 3. Mở lần đầu trên Mac
 
 App chưa được ký với Apple nên lần đầu macOS sẽ chặn:
 
@@ -73,7 +85,7 @@ App chưa được ký với Apple nên lần đầu macOS sẽ chặn:
 
 Chỉ phải làm một lần.
 
-## 4. Đăng nhập GitHub
+## 🔐 4. Đăng nhập GitHub
 
 Màn đầu tiên cho chọn:
 
@@ -83,21 +95,21 @@ Màn đầu tiên cho chọn:
 
 Token đăng nhập nằm trong Keychain trên Mac và được mã hoá bằng kho bảo mật của Windows trên Windows. Muốn thu hồi thì vào GitHub → Settings → Applications → Authorized OAuth Apps → Khoi Git → Revoke. Đổi tài khoản hoặc đăng xuất ở **Settings** trong app.
 
-## 5. Mở repo
+## 📂 5. Mở repo
 
 Khi chưa có repo nào, app mở trang **Home**. Bấm **+** trên thanh tab cũng ra trang này:
 
 - Chọn repo có sẵn trong máy, hoặc **Chọn thư mục khác…** nếu repo nằm chỗ khác.
 - Hoặc dán link để **clone**: `git@github.com:owner/repo.git` (SSH) hoặc `https://github.com/owner/repo.git` (HTTPS).
 
-## 6. Clone, pull, push với GitHub
+## ☁️ 6. Clone, pull, push với GitHub
 
 Vào **Settings → Kết nối Git tới GitHub** để xem máy đang dùng được cách nào:
 
 - **HTTPS:** đã đăng nhập GitHub ở bước 4 là clone, pull, push được, không cần cài thêm.
 - **SSH:** máy cần SSH key đã thêm vào GitHub. Chưa có thì bấm **Tạo SSH key** rồi **Thêm key lên GitHub**. Nếu app báo thiếu quyền thì chạy `gh auth refresh -h github.com -s admin:public_key` rồi bấm lại, hoặc bấm **Copy key** và dán ở trang [SSH keys của GitHub](https://github.com/settings/ssh/new).
 
-## 7. Cập nhật
+## 🔄 7. Cập nhật
 
 App tự kiểm tra bản mới khi mở, mỗi 30 phút và khi bật lại cửa sổ app (từ bản 0.3.12). Có bản mới thì hiện dải thông báo trên đầu app:
 
@@ -109,7 +121,7 @@ Bấm **Tải**, chờ xong rồi bấm **Cài và khởi động lại**:
 
 Danh sách repo, đăng nhập và cài đặt được giữ nguyên sau khi cập nhật.
 
-## Gỡ cài đặt
+## 🗑️ Gỡ cài đặt
 
 **Mac:** kéo `Khoi Git` trong Applications vào Thùng rác. Muốn xoá sạch dữ liệu thì chạy:
 
