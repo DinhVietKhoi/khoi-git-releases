@@ -38,26 +38,6 @@ Xem graph nhánh, stage từng dòng, review và merge Pull Request trong app.
 
 ---
 
-## ✨ Có gì trong app
-
-| | |
-|---|---|
-| 🌳 **Graph nhánh rõ ràng** | Nhánh, tag, merge, stash và worktree hiện cùng một chỗ. Chọn nhiều commit để xem diff gộp. |
-| 🧩 **Stage từng dòng** | Stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff. |
-| 🔍 **Diff dễ đọc** | Inline hoặc split, xem cả file, thanh vạch đỏ/xanh bên mép để nhảy tới chỗ sửa trong file dài. |
-| 🔎 **Tìm trong file** | `Cmd+F` ngay trong khung diff, `Enter` để nhảy kết quả. |
-| 🔀 **Pull Request trong app** | Danh sách PR, lọc theo người, xem file, review, approve và merge không cần mở GitHub. |
-| 🔔 **Thông báo** | CI pass/fail, review và comment mới trên PR của bạn. |
-| 🧭 **Tiện ích** | Blame, lịch sử file, terminal. Giao diện tiếng Việt và tiếng Anh. |
-| ⬆️ **Tự cập nhật** | Có bản mới là app báo, bấm một nút để cài. |
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/diff.png" alt="Diff split với thanh vạch thay đổi"><br><sub>Diff split, thanh vạch bên phải chỉ chỗ thay đổi</sub></td>
-    <td width="50%"><img src="docs/find.png" alt="Tìm trong file"><br><sub>Tìm trong file với <code>Cmd+F</code></sub></td>
-  </tr>
-</table>
-
 ## Tải về
 
 Vào [bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest) và tải đúng file:
