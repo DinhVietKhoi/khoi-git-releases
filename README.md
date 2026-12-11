@@ -1,6 +1,29 @@
 # Khoi Git
 
-Bộ cài Khoi Git, app git có giao diện kiểu GitKraken.
+App git có giao diện kiểu GitKraken, chạy trên Mac, Windows và Linux. Xem graph nhánh, stage từng dòng, review và merge Pull Request ngay trong app.
+
+[![Bản mới nhất](https://img.shields.io/github/v/release/DinhVietKhoi/khoi-git-releases?label=b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=7c93ff)](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)
+[![Lượt tải](https://img.shields.io/github/downloads/DinhVietKhoi/khoi-git-releases/total?label=l%C6%B0%E1%BB%A3t%20t%E1%BA%A3i&color=3fb68b)](https://github.com/DinhVietKhoi/khoi-git-releases/releases)
+![Mac · Windows · Linux](https://img.shields.io/badge/Mac%20%C2%B7%20Windows%20%C2%B7%20Linux-555)
+
+**[⬇ Tải bản mới nhất](https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest)**
+
+![Graph nhánh và commit](docs/graph.png)
+
+## Có gì trong app
+
+- **Graph nhánh rõ ràng:** nhánh, tag, merge, stash và worktree hiện cùng một chỗ. Chọn nhiều commit để xem diff gộp.
+- **Stage từng dòng:** stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff.
+- **Diff dễ đọc:** inline hoặc split, xem cả file, thanh vạch đỏ/xanh cạnh mép để nhảy tới chỗ sửa trong file dài.
+- **Tìm trong file:** Cmd+F ngay trong khung diff, Enter để nhảy kết quả.
+- **Pull Request trong app:** danh sách PR, lọc theo người, xem file, review, approve và merge không cần mở GitHub.
+- **Thông báo:** CI pass/fail, review và comment mới trên PR của mình.
+- **Blame, lịch sử file, terminal** có sẵn, giao diện tiếng Việt và tiếng Anh.
+- **Tự cập nhật:** có bản mới là app báo, bấm một nút để cài.
+
+![Diff split với thanh vạch thay đổi](docs/diff.png)
+
+![Tìm trong file](docs/find.png)
 
 ## 1. Tải về
 
@@ -76,7 +99,7 @@ Vào **Settings → Kết nối Git tới GitHub** để xem máy đang dùng đ
 
 ## 7. Cập nhật
 
-App tự kiểm tra bản mới khi mở và mỗi 6 tiếng. Có bản mới thì hiện dải thông báo trên đầu app:
+App tự kiểm tra bản mới khi mở, mỗi 30 phút và khi bật lại cửa sổ app (từ bản 0.3.12). Có bản mới thì hiện dải thông báo trên đầu app:
 
 Bấm **Tải**, chờ xong rồi bấm **Cài và khởi động lại**:
 
