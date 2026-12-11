@@ -19,7 +19,16 @@ function currentOs() {
   return ''
 }
 
-function renderDownloads(release) {
+async function macArchitecture() {
+  const data = navigator.userAgentData
+  if (!data?.getHighEntropyValues) return ''
+  const values = await data.getHighEntropyValues(['architecture']).catch(() => ({}))
+  if (values.architecture === 'arm') return 'arm64'
+  if (values.architecture === 'x86') return 'x64'
+  return ''
+}
+
+function renderDownloads(release, arch) {
   const version = release.tag_name.replace(/^v/, '')
   const os = currentOs()
   const items = FILES.flatMap((file) => {
@@ -30,11 +39,12 @@ function renderDownloads(release) {
   document.getElementById('version-line').textContent = `Phiên bản ${version}`
   const hero = document.getElementById('hero-download')
   const primary = items.find((item) => item.os === os)
-  if (primary) hero.href = primary.asset.browser_download_url
+  if (os === 'mac' && arch) hero.href = (items.find((item) => item.os === 'mac' && item.asset.name.endsWith(`-${arch}.dmg`)) ?? primary)?.asset.browser_download_url ?? hero.href
+  else if (primary) hero.href = primary.asset.browser_download_url
   document.getElementById('downloads').innerHTML = items
     .map((item) => {
       const size = (item.asset.size / 1024 / 1024).toFixed(0)
-      const recommended = item.os === os && (os !== 'mac' || item.asset.name.includes(navigator.userAgent.includes('Intel') ? 'x64' : 'arm64'))
+      const recommended = item.os === os && (os !== 'mac' || (arch !== '' && item.asset.name.endsWith(`-${arch}.dmg`)))
       return `<a class="download${recommended ? ' recommended' : ''}" href="${escapeHtml(item.asset.browser_download_url)}">
         <span class="download-os">${escapeHtml(item.label)}</span>
         <span class="download-name">${escapeHtml(item.asset.name)}</span>
@@ -73,7 +83,7 @@ async function loadReleases() {
   if (!response.ok) throw new Error(`GitHub trả ${response.status}`)
   const releases = (await response.json()).filter((release) => !release.draft && !release.prerelease)
   if (releases.length === 0) throw new Error('Chưa có bản phát hành')
-  renderDownloads(releases[0])
+  renderDownloads(releases[0], currentOs() === 'mac' ? await macArchitecture() : '')
   document.getElementById('changelog').innerHTML = releases
     .map((release) => `<article class="release">
       <header><h3>${escapeHtml(release.name || release.tag_name)}</h3><time datetime="${release.published_at}">${new Date(release.published_at).toLocaleDateString('vi-VN')}</time></header>
