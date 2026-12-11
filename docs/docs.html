@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu — Khoi Git</title>
+<meta name="description" content="Hướng dẫn cài đặt và sử dụng Khoi Git: nhánh, stage, diff, Pull Request, phím tắt, cập nhật, xử lý sự cố.">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <a class="brand" href="./"><img src="icon.png" alt="" width="26" height="26">Khoi Git</a>
+  <nav>
+    <a href="./#tinh-nang">Tính năng</a>
+    <a href="./#tai-ve">Tải về</a>
+    <a href="./#co-gi-moi">Có gì mới</a>
+    <a href="docs.html" aria-current="page">Tài liệu</a>
+    <a href="https://github.com/DinhVietKhoi/khoi-git-releases">GitHub</a>
+  </nav>
+</header>
+
+<div class="docs">
+<aside class="toc" aria-label="Mục lục">
+  <p class="toc-group">Bắt đầu</p>
+  <a href="#cai-dat">Cài đặt</a>
+  <a href="#mac-lan-dau">Lần đầu mở trên Mac</a>
+  <a href="#dang-nhap">Đăng nhập GitHub</a>
+  <a href="#mo-repo">Mở và clone repo</a>
+  <a href="#ket-noi">Clone, pull, push</a>
+  <p class="toc-group">Dùng hằng ngày</p>
+  <a href="#giao-dien">Làm quen giao diện</a>
+  <a href="#nhanh">Nhánh và commit</a>
+  <a href="#stage">Stage và commit</a>
+  <a href="#diff">Xem diff</a>
+  <a href="#rebase">Rebase, merge, cherry-pick</a>
+  <a href="#conflict">Giải conflict</a>
+  <a href="#stash">Stash, tag, worktree</a>
+  <p class="toc-group">GitHub</p>
+  <a href="#pull-request">Pull Request</a>
+  <a href="#thong-bao">Thông báo</a>
+  <p class="toc-group">Khác</p>
+  <a href="#phim-tat">Phím tắt</a>
+  <a href="#cap-nhat">Cập nhật</a>
+  <a href="#su-co">Xử lý sự cố</a>
+  <a href="#go-cai-dat">Gỡ cài đặt</a>
+</aside>
+
+<article class="doc">
+  <h1>Tài liệu</h1>
+  <p class="lead-doc">Cách cài đặt và dùng Khoi Git. Trên Windows và Linux, phím <kbd>Cmd</kbd> trong tài liệu là <kbd>Ctrl</kbd>.</p>
+
+  <h2 id="cai-dat">Cài đặt</h2>
+  <p>Tải đúng file ở <a href="./#tai-ve">trang chủ</a>, rồi làm theo hệ điều hành của bạn.</p>
+  <h3>Mac</h3>
+  <ol>
+    <li>Mở file <code>.dmg</code>.</li>
+    <li>Kéo <b>Khoi Git</b> vào <b>Applications</b>.</li>
+    <li>Eject ổ đĩa Khoi Git trong Finder.</li>
+    <li>Làm theo phần <a href="#mac-lan-dau">Lần đầu mở trên Mac</a>.</li>
+  </ol>
+  <h3>Windows</h3>
+  <p>Chạy file <code>.exe</code>. Nếu SmartScreen chặn, bấm <b>More info → Run anyway</b>.</p>
+  <h3>Linux</h3>
+  <p><b>AppImage</b> chạy trên mọi bản Linux. Cấp quyền chạy rồi mở:</p>
+  <pre><code>chmod +x Khoi-Git-*.AppImage
+./Khoi-Git-*.AppImage</code></pre>
+  <p>Nếu báo thiếu FUSE, cài <code>libfuse2</code> (Ubuntu 22.04 trở lên: <code>sudo apt install libfuse2t64</code>).</p>
+  <p><b>.deb</b> cho Ubuntu và Debian:</p>
+  <pre><code>sudo apt install ./Khoi-Git-*.deb</code></pre>
+  <p>Đăng nhập GitHub trên Linux cần kho mật khẩu của máy (GNOME Keyring hoặc KWallet). Không có thì dùng tài khoản <code>gh</code>.</p>
+
+  <h2 id="mac-lan-dau">Lần đầu mở trên Mac</h2>
+  <p>App chưa được ký với Apple nên lần đầu macOS sẽ chặn. Chỉ phải làm một lần.</p>
+  <div class="callout">
+    <p><b>"Khoi Git is damaged… Move to Trash"</b>: bấm <b>Cancel</b>, không bấm Move to Trash. Mở Terminal và chạy:</p>
+    <pre><code>xattr -dr com.apple.quarantine "/Applications/Khoi Git.app"</code></pre>
+    <p>Sau đó mở lại app. App không hỏng, lệnh này chỉ gỡ cờ "tải từ internet" của macOS.</p>
+  </div>
+  <div class="callout">
+    <p><b>"Apple could not verify…"</b>: vào <b>System Settings → Privacy &amp; Security</b>, kéo xuống mục Security, bấm <b>Open Anyway</b>.</p>
+  </div>
+
+  <h2 id="dang-nhap">Đăng nhập GitHub</h2>
+  <p>Màn đầu tiên cho chọn một trong ba cách:</p>
+  <ul>
+    <li><b>Sign in with GitHub</b> (nên dùng): app hiện mã ngắn và link <code>github.com/login/device</code>. Mở link, dán mã, bấm <b>Authorize</b>.</li>
+    <li><b>Use the gh account on this machine</b>: dùng tài khoản của <a href="https://cli.github.com">GitHub CLI</a> nếu máy đã đăng nhập <code>gh</code>.</li>
+    <li><b>Continue without signing in</b>: vẫn dùng git bình thường, nhưng thiếu Pull Request, avatar và clone/push repo private qua HTTPS.</li>
+  </ul>
+  <p>Token nằm trong Keychain trên Mac, và trên Windows được mã hoá bằng kho bảo mật của hệ điều hành. Đổi tài khoản hoặc đăng xuất ở <b>Settings</b>. Muốn thu hồi quyền: GitHub → Settings → Applications → Authorized OAuth Apps → Khoi Git → <b>Revoke</b>.</p>
+
+  <h2 id="mo-repo">Mở và clone repo</h2>
+  <p>Khi chưa có repo nào, app mở trang <b>Home</b>. Bấm <b>+</b> trên thanh tab cũng ra trang này. Ở đây bạn có thể:</p>
+  <ul>
+    <li>Chọn repo có sẵn trong máy, hoặc <b>Chọn thư mục khác…</b> nếu repo nằm chỗ khác.</li>
+    <li>Dán link để clone: <code>git@github.com:owner/repo.git</code> (SSH) hoặc <code>https://github.com/owner/repo.git</code> (HTTPS).</li>
+  </ul>
+  <p>Mỗi repo mở thành một tab. Danh sách tab được giữ lại khi mở lại app.</p>
+
+  <h2 id="ket-noi">Clone, pull, push với GitHub</h2>
+  <p>Vào <b>Settings → Kết nối Git tới GitHub</b> để xem máy đang dùng được cách nào.</p>
+  <ul>
+    <li><b>HTTPS:</b> đã đăng nhập GitHub là clone, pull, push được.</li>
+    <li><b>SSH:</b> cần SSH key đã thêm vào GitHub. Chưa có thì bấm <b>Tạo SSH key</b>, rồi <b>Thêm key lên GitHub</b>. Nếu báo thiếu quyền, chạy lệnh dưới rồi bấm lại, hoặc bấm <b>Copy key</b> và dán ở <a href="https://github.com/settings/ssh/new">trang SSH keys</a>.</li>
+  </ul>
+  <pre><code>gh auth refresh -h github.com -s admin:public_key</code></pre>
+
+  <h2 id="giao-dien">Làm quen giao diện</h2>
+  <ul>
+    <li><b>Thanh trên cùng:</b> Undo, Redo, Pull, Push, Branch, Stash, Pop, Terminal và ô tìm lệnh (<kbd>Cmd</kbd>+<kbd>K</kbd>).</li>
+    <li><b>Cột trái:</b> nhánh local, remote, tag, stash, worktree và Pull Request của repo.</li>
+    <li><b>Giữa:</b> graph nhánh và danh sách commit. Dòng <b>// WIP</b> trên cùng là các thay đổi chưa commit.</li>
+    <li><b>Cột phải:</b> chi tiết commit đang chọn, hoặc khung stage và commit khi chọn WIP.</li>
+  </ul>
+  <p>Đổi ngôn ngữ ở cờ góc phải trên. Đổi theme và màu ở <b>Settings</b>.</p>
+
+  <h2 id="nhanh">Nhánh và commit</h2>
+  <ul>
+    <li><b>Checkout nhánh:</b> nhấp đúp vào nhánh ở cột trái. Nếu nhánh local đang chậm hơn remote, app tự pull.</li>
+    <li><b>Tạo nhánh:</b> bấm <b>Branch</b> trên thanh trên cùng hoặc <kbd>Cmd</kbd>+<kbd>B</kbd>. Chuột phải vào commit để tạo nhánh từ commit đó.</li>
+    <li><b>Đổi tên, xoá nhánh:</b> chuột phải vào nhánh.</li>
+    <li><b>Xem nhiều commit:</b> giữ <kbd>Cmd</kbd> và bấm vào các commit để xem diff gộp của chúng.</li>
+    <li><b>Tìm commit:</b> <kbd>Cmd</kbd>+<kbd>F</kbd> trong danh sách commit, tìm theo message, SHA, tác giả hoặc file.</li>
+    <li><b>So sánh:</b> chuột phải vào nhánh hoặc commit để so sánh với HEAD hoặc nhánh khác.</li>
+  </ul>
+
+  <h2 id="stage">Stage và commit</h2>
+  <ol>
+    <li>Chọn dòng <b>// WIP</b> để mở khung stage.</li>
+    <li>Nhấp đúp một file để stage cả file, hoặc bấm <b>Stage all</b>.</li>
+    <li>Muốn stage một phần, mở file rồi bấm vào các dòng <code>+</code> / <code>−</code>. Kéo chuột để chọn nhiều dòng, <kbd>Shift</kbd>+click để chọn một khoảng. Mỗi đoạn có nút stage và discard riêng.</li>
+    <li>Viết commit summary, rồi bấm commit hoặc <kbd>Cmd</kbd>+<kbd>Enter</kbd>.</li>
+  </ol>
+  <p>Đánh dấu <b>Amend previous commit</b> để sửa commit gần nhất.</p>
+
+  <h2 id="diff">Xem diff</h2>
+  <ul>
+    <li><b>File View / Diff View:</b> xem nội dung file, hoặc chỉ những chỗ sửa.</li>
+    <li><b>Inline / Split:</b> hai nút ở góc phải khung diff.</li>
+    <li><b>Xem cả file:</b> hiện toàn bộ file kèm chỗ sửa.</li>
+    <li><b>Thanh đánh dấu:</b> dải bên phải có vạch đỏ (xoá) và xanh (thêm). Bấm vào vạch để nhảy tới, kéo để cuộn.</li>
+    <li><b>Thay đổi trước / sau:</b> nút mũi tên lên, xuống trên khung diff.</li>
+    <li><b>Tìm trong file:</b> <kbd>Cmd</kbd>+<kbd>F</kbd>. <kbd>Enter</kbd> để tới kết quả sau, <kbd>Shift</kbd>+<kbd>Enter</kbd> để quay lại, <kbd>Esc</kbd> để đóng. Nút <b>Aa</b> bật phân biệt hoa thường.</li>
+    <li><b>Blame, lịch sử file, bỏ qua khoảng trắng:</b> các nút trên khung diff.</li>
+  </ul>
+
+  <h2 id="rebase">Rebase, merge, cherry-pick</h2>
+  <p>Chuột phải vào nhánh hoặc commit để:</p>
+  <ul>
+    <li>Merge một nhánh vào nhánh hiện tại, hoặc rebase nhánh hiện tại lên nhánh khác.</li>
+    <li>Interactive rebase một dãy commit: kéo thả để đổi thứ tự, chọn pick, reword, squash, fixup hoặc drop cho từng commit.</li>
+    <li>Cherry-pick hoặc revert một commit.</li>
+    <li>Reset nhánh về một commit.</li>
+  </ul>
+  <p>Thao tác nào cũng hoàn tác được bằng <b>Undo</b> (<kbd>Cmd</kbd>+<kbd>Z</kbd>). Thao tác đã push thì app hỏi lại trước khi hoàn tác.</p>
+
+  <h2 id="conflict">Giải conflict</h2>
+  <p>Khi merge, rebase hay cherry-pick gặp conflict, app hiện dải cảnh báo trên đầu và danh sách file conflict. Mở từng file để chọn bên giữ lại, dùng nút <b>Conflict trước / sau</b> để nhảy giữa các chỗ conflict. Giải xong hết thì bấm <b>Continue</b> để đi tiếp, hoặc huỷ để quay về trạng thái trước khi bắt đầu.</p>
+
+  <h2 id="stash">Stash, tag, worktree</h2>
+  <ul>
+    <li><b>Stash:</b> bấm <b>Stash</b> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) để cất thay đổi, <b>Pop</b> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>) để lấy lại. Chuột phải vào một file để stash riêng file đó.</li>
+    <li><b>Tag:</b> chuột phải vào commit, chọn <b>Tạo tag</b>.</li>
+    <li><b>Worktree:</b> bấm <b>+</b> ở mục Worktrees để mở một nhánh trong thư mục riêng, làm song song nhiều nhánh.</li>
+  </ul>
+
+  <h2 id="pull-request">Pull Request</h2>
+  <p>Cần đăng nhập GitHub. Mục <b>Pull Requests</b> ở cột trái chia theo: của tôi, được giao, chờ tôi review, tất cả.</p>
+  <ul>
+    <li><b>Xem tất cả PR:</b> bấm nút danh sách ở tiêu đề mục Pull Requests. Lọc theo tab hoặc theo người, tìm theo tiêu đề, số hoặc tác giả.</li>
+    <li><b>Chi tiết PR:</b> tab <b>Chi tiết</b> có mô tả, hội thoại, file và CI. Bấm file để xem diff ngay trong popup.</li>
+    <li><b>Review:</b> tab <b>Review</b> có danh sách review kèm comment theo dòng, và ô để comment, request changes hoặc approve.</li>
+    <li><b>Sửa PR:</b> bấm vào tiêu đề để sửa tiêu đề, bấm <b>Sửa mô tả</b> để sửa mô tả. Bấm vào vùng Reviewers hoặc Labels để chọn.</li>
+    <li><b>Merge, checkout, đóng PR:</b> các nút ở đầu popup. Chọn kiểu merge trước khi bấm Merge.</li>
+    <li><b>Tạo PR:</b> bấm <b>+</b> ở tiêu đề mục Pull Requests, chọn nhánh nguồn và nhánh đích.</li>
+  </ul>
+
+  <h2 id="thong-bao">Thông báo</h2>
+  <p>Nút chuông góc phải trên hiện thông báo về PR của bạn: CI pass hoặc fail, review mới, comment mới. Bấm vào thông báo để mở PR. Bật hoặc tắt thông báo cho từng repo bằng nút chuông trên tab của repo đó.</p>
+
+  <h2 id="phim-tat">Phím tắt</h2>
+  <table class="table">
+    <thead><tr><th>Phím</th><th>Việc</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Cmd</kbd>+<kbd>K</kbd></td><td>Mở ô tìm lệnh</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>F</kbd></td><td>Tìm commit, hoặc tìm trong file khi đang mở diff</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Redo</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td><td>Fetch</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Pull</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Push</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>B</kbd></td><td>Tạo nhánh mới</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Stash</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>Pop stash</td></tr>
+      <tr><td><kbd>Cmd</kbd>+<kbd>Enter</kbd></td><td>Commit, gửi form</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>`</kbd></td><td>Bật, tắt terminal</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Đóng popup, diff, ô tìm</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="cap-nhat">Cập nhật</h2>
+  <p>App kiểm tra bản mới khi mở, mỗi 30 phút, và khi bật lại cửa sổ. Khi có bản mới, dải thông báo hiện trên đầu app. Bấm <b>Tải</b>, chờ xong, rồi bấm <b>Cài và khởi động lại</b>.</p>
+  <table class="table">
+    <thead><tr><th>Máy</th><th>Cách cập nhật</th></tr></thead>
+    <tbody>
+      <tr><td>Mac</td><td>App tự thay bản trong Applications rồi mở lại. Nếu không ghi được vào Applications, app mở file <code>.dmg</code> để bạn kéo lại và chọn <b>Replace</b>.</td></tr>
+      <tr><td>Windows</td><td>Bộ cài tự thay bản cũ.</td></tr>
+      <tr><td>Linux AppImage</td><td>File mới thay file đang chạy rồi mở lại.</td></tr>
+      <tr><td>Linux .deb</td><td>Không tự cập nhật. Tải file <code>.deb</code> mới và cài lại bằng <code>sudo apt install ./Khoi-Git-*.deb</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Danh sách repo, đăng nhập và cài đặt được giữ nguyên sau khi cập nhật.</p>
+
+  <h2 id="su-co">Xử lý sự cố</h2>
+  <dl class="faq">
+    <dt>Tải bản cập nhật rất chậm</dt>
+    <dd>File cài được tải từ máy chủ của GitHub, tốc độ phụ thuộc mạng tới GitHub. Ở một số mạng tại Việt Nam, tốc độ này thấp hơn nhiều so với mạng thường. Bạn có thể để app tải trong nền và tiếp tục làm việc.</dd>
+    <dt>Mac báo app bị hỏng hoặc không mở được</dt>
+    <dd>Làm theo phần <a href="#mac-lan-dau">Lần đầu mở trên Mac</a>.</dd>
+    <dt>Không push được qua SSH</dt>
+    <dd>Vào <b>Settings → Kết nối Git tới GitHub</b> để kiểm tra key. Xem phần <a href="#ket-noi">Clone, pull, push</a>.</dd>
+    <dt>Không thấy mục Pull Request</dt>
+    <dd>Cần đăng nhập GitHub và repo phải có remote trên GitHub. Xem phần <a href="#dang-nhap">Đăng nhập GitHub</a>.</dd>
+    <dt>Linux không đăng nhập được GitHub</dt>
+    <dd>Máy cần GNOME Keyring hoặc KWallet. Nếu không có, đăng nhập <code>gh</code> trong terminal rồi chọn <b>Use the gh account on this machine</b>.</dd>
+    <dt>AppImage báo thiếu FUSE</dt>
+    <dd>Cài <code>libfuse2</code>, xem phần <a href="#cai-dat">Cài đặt</a>.</dd>
+  </dl>
+
+  <h2 id="go-cai-dat">Gỡ cài đặt</h2>
+  <h3>Mac</h3>
+  <p>Kéo Khoi Git trong Applications vào Thùng rác. Muốn xoá sạch dữ liệu:</p>
+  <pre><code>rm -rf "$HOME/Library/Application Support/Khoi Git" ~/.khoi-git</code></pre>
+  <h3>Windows</h3>
+  <p>Gỡ trong <b>Settings → Apps</b>, rồi xoá thư mục <code>%USERPROFILE%\.khoi-git</code>.</p>
+  <h3>Linux</h3>
+  <p>Xoá file AppImage, hoặc <code>sudo apt remove khoi-git</code> với bản .deb. Sau đó xoá <code>~/.khoi-git</code> và <code>~/.config/Khoi Git</code>.</p>
+</article>
+</div>
+
+<footer class="footer">
+  <span>Khoi Git</span>
+  <span><a href="./">Trang chủ</a> · <a href="https://github.com/DinhVietKhoi/khoi-git-releases/releases">Bản phát hành</a> · <a href="https://github.com/DinhVietKhoi/khoi-git-releases">GitHub</a></span>
+</footer>
+
+<script src="docs.js"></script>
+</body>
+</html>

@@ -3,36 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khoi Git — Git GUI kiểu GitKraken cho Mac, Windows, Linux</title>
-<meta name="description" content="Khoi Git: xem graph nhánh, stage từng dòng, review và merge Pull Request ngay trong app. Tải cho Mac, Windows, Linux.">
+<title>Khoi Git — Git client cho Mac, Windows, Linux</title>
+<meta name="description" content="Khoi Git: graph nhánh rõ ràng, stage từng dòng, review và merge Pull Request ngay trong app. Tải cho Mac, Windows, Linux.">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top">Khoi Git</a>
+  <a class="brand" href="./"><img src="icon.png" alt="" width="26" height="26">Khoi Git</a>
   <nav>
     <a href="#tinh-nang">Tính năng</a>
     <a href="#tai-ve">Tải về</a>
-    <a href="#cai-dat">Cài đặt</a>
-    <a href="#cap-nhat">Cập nhật</a>
+    <a href="#co-gi-moi">Có gì mới</a>
+    <a href="docs.html">Tài liệu</a>
     <a href="https://github.com/DinhVietKhoi/khoi-git-releases">GitHub</a>
   </nav>
 </header>
 
-<main id="top">
+<main>
 
 <section class="hero">
-  <p class="eyebrow">Git GUI · Mac · Windows · Linux</p>
+  <p class="eyebrow">Git client · Mac · Windows · Linux</p>
   <h1>Xem nhánh, stage từng dòng,<br>review PR. Không rời app.</h1>
-  <p class="lead">Khoi Git là git client có graph nhánh rõ ràng, diff dễ đọc và Pull Request ngay trong app. Giao diện tiếng Việt và tiếng Anh.</p>
+  <p class="lead">Graph nhánh rõ ràng, diff dễ đọc và Pull Request ngay trong app. Giao diện tiếng Việt và tiếng Anh.</p>
   <div class="hero-actions">
     <a class="btn primary" href="#tai-ve" id="hero-download">Tải bản mới nhất</a>
-    <a class="btn ghost" href="https://github.com/DinhVietKhoi/khoi-git-releases">Xem trên GitHub</a>
+    <a class="btn ghost" href="docs.html">Đọc tài liệu</a>
   </div>
   <p class="meta" id="version-line">Đang kiểm tra phiên bản…</p>
-  <figure class="shot hero-shot">
-    <img src="graph.png" alt="Graph nhánh và danh sách commit trong Khoi Git" loading="eager">
+  <figure class="hero-shot">
+    <img src="graph.png" alt="Graph nhánh và danh sách commit trong Khoi Git" width="1600" height="960">
   </figure>
 </section>
 
@@ -41,33 +43,34 @@
   <div class="grid">
     <article class="card">
       <h3>Graph nhánh</h3>
-      <p>Nhánh, tag, merge, stash và worktree nằm trên cùng một màn. Chọn nhiều commit để xem diff gộp.</p>
+      <p>Nhánh, tag, merge, stash và worktree trên cùng một màn. Chọn nhiều commit để xem diff gộp.</p>
     </article>
     <article class="card">
       <h3>Stage từng dòng</h3>
-      <p>Stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff. Không cần mở terminal.</p>
+      <p>Stage hoặc discard theo đoạn, theo dòng, ngay trong khung diff.</p>
     </article>
     <article class="card">
       <h3>Diff dễ đọc</h3>
       <p>Inline hoặc split, xem cả file. Thanh đánh dấu bên mép chỉ vị trí thay đổi trong file dài.</p>
     </article>
     <article class="card">
-      <h3>Tìm trong file</h3>
-      <p><kbd>Cmd</kbd>+<kbd>F</kbd> ngay trong khung diff. Enter để nhảy tới kết quả kế tiếp.</p>
-    </article>
-    <article class="card">
       <h3>Pull Request</h3>
       <p>Danh sách PR, lọc theo người, xem file, review, approve và merge mà không cần mở GitHub.</p>
     </article>
     <article class="card">
+      <h3>Rebase, merge, cherry-pick</h3>
+      <p>Interactive rebase, squash, cherry-pick, revert. Giải conflict ngay trong app.</p>
+    </article>
+    <article class="card">
       <h3>Thông báo</h3>
-      <p>CI pass hoặc fail, review và comment mới trên PR của bạn. Hiện ngay trong app.</p>
+      <p>CI pass hoặc fail, review và comment mới trên PR của bạn, có bản mới là app báo ngay.</p>
     </article>
   </div>
   <div class="shots">
-    <figure class="shot"><img src="diff.png" alt="Diff split với thanh đánh dấu thay đổi" loading="lazy"><figcaption>Diff split, thanh bên phải chỉ chỗ thay đổi</figcaption></figure>
-    <figure class="shot"><img src="find.png" alt="Tìm trong file" loading="lazy"><figcaption>Tìm trong file với Cmd+F</figcaption></figure>
+    <figure class="shot"><img src="diff.png" alt="Diff split với thanh đánh dấu thay đổi" loading="lazy" width="1600" height="960"><figcaption>Diff split, thanh bên phải chỉ chỗ thay đổi</figcaption></figure>
+    <figure class="shot"><img src="find.png" alt="Tìm trong file" loading="lazy" width="1600" height="960"><figcaption>Tìm trong file với Cmd+F</figcaption></figure>
   </div>
+  <p class="more"><a href="docs.html">Xem đầy đủ cách dùng trong tài liệu →</a></p>
 </section>
 
 <section id="tai-ve" class="section">
@@ -76,129 +79,20 @@
   <div class="downloads" id="downloads">
     <p class="muted">Không lấy được danh sách file. Mở <a href="https://github.com/DinhVietKhoi/khoi-git-releases/releases/latest">trang bản mới nhất</a> để tải.</p>
   </div>
-  <p class="hint">Không chắc Mac của bạn chip gì: bấm biểu tượng Apple → <b>About This Mac</b>. Dòng <b>Chip</b> ghi "Apple M…" thì chọn arm64, ghi "Intel" thì chọn x64.</p>
+  <p class="hint">Không chắc Mac của bạn chip gì: bấm biểu tượng Apple → <b>About This Mac</b>. Dòng <b>Chip</b> ghi "Apple M…" thì chọn arm64, ghi "Intel" thì chọn x64. Cài đặt từng hệ điều hành xem ở <a href="docs.html#cai-dat">tài liệu</a>.</p>
 </section>
 
-<section id="cai-dat" class="section">
-  <h2>Cài đặt</h2>
-  <div class="steps">
-    <details open>
-      <summary>Mac</summary>
-      <ol>
-        <li>Mở file <code>.dmg</code>.</li>
-        <li>Kéo <b>Khoi Git</b> vào <b>Applications</b>.</li>
-        <li>Eject ổ đĩa Khoi Git trong Finder.</li>
-        <li>Làm theo phần <a href="#mac-lan-dau">Lần đầu mở trên Mac</a> bên dưới.</li>
-      </ol>
-    </details>
-    <details>
-      <summary>Windows</summary>
-      <p>Chạy file <code>.exe</code>. Nếu SmartScreen chặn, bấm <b>More info → Run anyway</b>.</p>
-    </details>
-    <details>
-      <summary>Linux</summary>
-      <p><b>AppImage:</b> cấp quyền chạy rồi mở.</p>
-      <pre><code>chmod +x Khoi-Git-*.AppImage
-./Khoi-Git-*.AppImage</code></pre>
-      <p>Nếu báo thiếu FUSE, cài <code>libfuse2</code> (Ubuntu 22.04 trở lên: <code>sudo apt install libfuse2t64</code>).</p>
-      <p><b>.deb:</b></p>
-      <pre><code>sudo apt install ./Khoi-Git-*.deb</code></pre>
-      <p>Đăng nhập GitHub trên Linux cần kho mật khẩu của máy (GNOME Keyring hoặc KWallet). Không có thì dùng tài khoản <code>gh</code>.</p>
-    </details>
-  </div>
-</section>
-
-<section id="mac-lan-dau" class="section">
-  <h2>Lần đầu mở trên Mac</h2>
-  <p class="muted">App chưa được ký với Apple nên lần đầu macOS sẽ chặn. Chỉ phải làm một lần.</p>
-  <div class="callout">
-    <p><b>"Khoi Git is damaged… Move to Trash"</b>: bấm <b>Cancel</b>, không bấm Move to Trash. Mở Terminal và chạy:</p>
-    <pre><code>xattr -dr com.apple.quarantine "/Applications/Khoi Git.app"</code></pre>
-    <p>Sau đó mở lại app. App không hỏng, lệnh này chỉ gỡ cờ "tải từ internet" của macOS.</p>
-  </div>
-  <div class="callout">
-    <p><b>"Apple could not verify…"</b>: vào <b>System Settings → Privacy &amp; Security</b>, kéo xuống mục Security, bấm <b>Open Anyway</b>.</p>
-  </div>
-</section>
-
-<section class="section">
-  <h2>Đăng nhập GitHub</h2>
-  <div class="options">
-    <div class="option recommended">
-      <span class="tag">Nên dùng</span>
-      <h3>Sign in with GitHub</h3>
-      <p>App hiện mã ngắn và link <code>github.com/login/device</code>. Mở link, dán mã, bấm <b>Authorize</b>. Không cần cài thêm gì.</p>
-    </div>
-    <div class="option">
-      <h3>Dùng gh trên máy</h3>
-      <p>Dùng tài khoản của <a href="https://cli.github.com">GitHub CLI</a> nếu máy đã đăng nhập <code>gh</code>.</p>
-    </div>
-    <div class="option">
-      <h3>Bỏ qua đăng nhập</h3>
-      <p>Vẫn dùng git bình thường, nhưng thiếu Pull Request, avatar và clone/push repo private qua HTTPS.</p>
-    </div>
-  </div>
-  <p class="hint">Token nằm trong Keychain trên Mac, và trên Windows được mã hoá bằng kho bảo mật của hệ điều hành. Thu hồi: GitHub → Settings → Applications → Authorized OAuth Apps → Khoi Git → <b>Revoke</b>.</p>
-</section>
-
-<section class="section">
-  <h2>Mở repo và GitHub</h2>
-  <div class="two">
-    <div>
-      <h3>Mở repo</h3>
-      <p>Khi chưa có repo nào, app mở trang <b>Home</b>. Bấm <b>+</b> trên thanh tab để chọn repo có sẵn, <b>Chọn thư mục khác…</b>, hoặc dán link để clone.</p>
-      <pre><code>git@github.com:owner/repo.git
-https://github.com/owner/repo.git</code></pre>
-    </div>
-    <div>
-      <h3>Clone, pull, push</h3>
-      <p><b>HTTPS:</b> đã đăng nhập GitHub là dùng được ngay.</p>
-      <p><b>SSH:</b> vào <b>Settings → Kết nối Git tới GitHub</b>, bấm <b>Tạo SSH key</b> rồi <b>Thêm key lên GitHub</b>. Nếu báo thiếu quyền, chạy <code>gh auth refresh -h github.com -s admin:public_key</code>.</p>
-    </div>
-  </div>
-</section>
-
-<section id="cap-nhat" class="section">
-  <h2>Cập nhật</h2>
-  <p>App kiểm tra bản mới khi mở, mỗi 30 phút, và khi bật lại cửa sổ. Có bản mới thì dải thông báo hiện trên đầu app. Bấm <b>Tải</b>, chờ xong, rồi bấm <b>Cài và khởi động lại</b>.</p>
-  <table class="table">
-    <thead><tr><th>Máy</th><th>Cách cập nhật</th></tr></thead>
-    <tbody>
-      <tr><td>Mac</td><td>App tự thay bản trong Applications rồi mở lại. Nếu không ghi được vào Applications, app mở file <code>.dmg</code> để bạn kéo lại và chọn <b>Replace</b>.</td></tr>
-      <tr><td>Windows</td><td>Bộ cài tự thay bản cũ.</td></tr>
-      <tr><td>Linux AppImage</td><td>File mới thay file đang chạy rồi mở lại.</td></tr>
-      <tr><td>Linux .deb</td><td>Cài lại bằng <code>sudo apt install ./Khoi-Git-*.deb</code>.</td></tr>
-    </tbody>
-  </table>
-  <p class="hint">Danh sách repo, đăng nhập và cài đặt được giữ nguyên sau khi cập nhật.</p>
-</section>
-
-<section class="section" id="co-gi-moi">
+<section id="co-gi-moi" class="section">
   <h2>Có gì mới</h2>
   <div id="changelog" class="changelog"><p class="muted">Đang tải ghi chú…</p></div>
-  <p><a href="https://github.com/DinhVietKhoi/khoi-git-releases/releases">Xem tất cả bản phát hành</a></p>
-</section>
-
-<section class="section">
-  <h2>Gỡ cài đặt</h2>
-  <div class="two">
-    <div>
-      <h3>Mac</h3>
-      <p>Kéo Khoi Git trong Applications vào Thùng rác. Muốn xoá sạch dữ liệu:</p>
-      <pre><code>rm -rf "$HOME/Library/Application Support/Khoi Git" ~/.khoi-git</code></pre>
-    </div>
-    <div>
-      <h3>Windows và Linux</h3>
-      <p><b>Windows:</b> gỡ trong Settings → Apps, rồi xoá <code>%USERPROFILE%\.khoi-git</code>.</p>
-      <p><b>Linux:</b> xoá file AppImage, hoặc <code>sudo apt remove khoi-git</code>. Sau đó xoá <code>~/.khoi-git</code> và <code>~/.config/Khoi Git</code>.</p>
-    </div>
-  </div>
+  <p class="more"><a href="https://github.com/DinhVietKhoi/khoi-git-releases/releases">Xem tất cả bản phát hành →</a></p>
 </section>
 
 </main>
 
 <footer class="footer">
-  <span>Khoi Git · bản phát hành mở tại <a href="https://github.com/DinhVietKhoi/khoi-git-releases">khoi-git-releases</a></span>
+  <span>Khoi Git</span>
+  <span><a href="docs.html">Tài liệu</a> · <a href="https://github.com/DinhVietKhoi/khoi-git-releases/releases">Bản phát hành</a> · <a href="https://github.com/DinhVietKhoi/khoi-git-releases">GitHub</a></span>
 </footer>
 
 <script src="app.js"></script>
