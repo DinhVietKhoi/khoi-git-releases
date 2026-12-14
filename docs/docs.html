@@ -119,7 +119,7 @@
 
   <h2 id="nhanh">Nhánh và commit</h2>
   <ul>
-    <li><b>Checkout nhánh:</b> nhấp đúp vào nhánh ở cột trái. Nếu nhánh local đang chậm hơn remote, app tự pull.</li>
+    <li><b>Checkout nhánh:</b> nhấp đúp vào nhánh ở cột trái. Nếu nhánh local chậm hơn remote, app tự cập nhật. Nếu local và remote đã rẽ nhánh, app tự pull theo rebase. Có conflict thì app báo và mở khung giải conflict như bình thường.</li>
     <li><b>Tạo nhánh:</b> bấm <b>Branch</b> trên thanh trên cùng hoặc <kbd>Cmd</kbd>+<kbd>B</kbd>. Chuột phải vào commit để tạo nhánh từ commit đó.</li>
     <li><b>Đổi tên, xoá nhánh:</b> chuột phải vào nhánh.</li>
     <li><b>Xem nhiều commit:</b> giữ <kbd>Cmd</kbd> và bấm vào các commit để xem diff gộp của chúng.</li>
@@ -139,7 +139,8 @@
   <h2 id="diff">Xem diff</h2>
   <ul>
     <li><b>File View / Diff View:</b> xem nội dung file, hoặc chỉ những chỗ sửa.</li>
-    <li><b>Inline / Split:</b> hai nút ở góc phải khung diff.</li>
+    <li><b>Inline / Split:</b> hai nút ở góc phải khung diff. Mặc định là Split (hai bên). Chọn Inline thì app nhớ lựa chọn đó.</li>
+    <li><b>Phần thay đổi:</b> chữ đã sửa được tô đậm ở cả hai bên, kể cả khi dòng bị sửa nhiều. Dòng thêm mới đứng riêng, không làm lệch các dòng khác.</li>
     <li><b>Xem cả file:</b> hiện toàn bộ file kèm chỗ sửa.</li>
     <li><b>Thanh đánh dấu:</b> dải bên phải có vạch đỏ (xoá) và xanh (thêm). Bấm vào vạch để nhảy tới, kéo để cuộn.</li>
     <li><b>Thay đổi trước / sau:</b> nút mũi tên lên, xuống trên khung diff.</li>
